@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>张书华 · AI 产品经理</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --text: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --tag-bg: #dbeafe;
+      --tag-text: #1d4ed8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #3b82f6 100%);
+      color: white;
+      padding: 64px 0 52px;
+      text-align: center;
+    }
+    .avatar {
+      width: 108px; height: 108px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 44px; margin: 0 auto 22px;
+      border: 3px solid rgba(255,255,255,0.5);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    header h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: 3px; }
+    header .subtitle { font-size: 1.05rem; opacity: 0.85; margin-top: 8px; letter-spacing: 1px; }
+    .contact-bar {
+      display: flex; justify-content: center;
+      gap: 28px; flex-wrap: wrap; margin-top: 22px;
+    }
+    .contact-bar a, .contact-bar span {
+      color: rgba(255,255,255,0.92); text-decoration: none;
+      font-size: 0.9rem; display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 20px;
+    }
+    .contact-bar a:hover { background: rgba(255,255,255,0.22); color: white; }
+
+    /* ── Nav ── */
+    nav {
+      background: white; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    nav ul { display: flex; justify-content: center; list-style: none; gap: 4px; padding: 0 16px; flex-wrap: wrap; }
+    nav a {
+      display: block; padding: 14px 16px; text-decoration: none;
+      color: var(--text-secondary); font-size: 0.88rem; font-weight: 500;
+      border-bottom: 2px solid transparent; transition: all 0.2s;
+    }
+    nav a:hover, nav a.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* ── Layout ── */
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    main { padding: 52px 0 32px; }
+    section { margin-bottom: 56px; }
+    .section-title {
+      font-size: 1.25rem; font-weight: 700; color: var(--text);
+      padding-bottom: 12px; border-bottom: 2px solid var(--primary);
+      margin-bottom: 24px; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 26px 30px; margin-bottom: 16px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover { box-shadow: 0 6px 24px rgba(37,99,235,0.09); transform: translateY(-1px); }
+    .card-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    }
+    .card-header h3 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .card-header .meta { font-size: 0.83rem; color: var(--text-secondary); text-align: right; line-height: 1.6; }
+    .card-header .role { font-size: 0.9rem; color: var(--primary); font-weight: 600; margin-top: 3px; }
+
+    /* ── Profile Grid ── */
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .profile-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px 16px; text-align: center;
+      transition: box-shadow 0.2s;
+    }
+    .profile-item:hover { box-shadow: 0 4px 16px rgba(37,99,235,0.07); }
+    .profile-item .icon { font-size: 30px; margin-bottom: 10px; }
+    .profile-item h4 { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 5px; }
+    .profile-item p { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+
+    /* ── Tags ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      background: var(--tag-bg); color: var(--tag-text);
+      padding: 4px 13px; border-radius: 20px; font-size: 0.79rem; font-weight: 500;
+    }
+    .tag.green { background: #dcfce7; color: #166534; }
+    .tag.purple { background: #f3e8ff; color: #7e22ce; }
+    .tag.orange { background: #fff7ed; color: #c2410c; }
+    .tag.gray { background: #f1f5f9; color: #475569; }
+
+    /* ── Bullet List ── */
+    ul.bullet { list-style: none; padding: 0; margin-top: 8px; }
+    ul.bullet li {
+      padding: 5px 0 5px 20px; position: relative;
+      font-size: 0.92rem; color: #334155; line-height: 1.75;
+    }
+    ul.bullet li::before { content: "▸"; position: absolute; left: 0; color: var(--primary); }
+
+    /* ── Result Box ── */
+    .result-box {
+      background: var(--primary-light); border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0; padding: 13px 18px; margin-top: 16px;
+      font-size: 0.88rem; color: #1e3a8a; line-height: 1.8;
+    }
+    .result-box .label {
+      font-weight: 700; font-size: 0.82rem; margin-bottom: 5px;
+      text-transform: uppercase; letter-spacing: 0.5px; color: #1d4ed8;
+    }
+
+    /* ── Project section label ── */
+    .project-bg {
+      font-size: 0.87rem; color: var(--text-secondary);
+      line-height: 1.8; margin-bottom: 14px;
+      padding: 10px 14px; background: #f8fafc; border-radius: 8px;
+    }
+
+    /* ── Skills ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .skill-card h4 {
+      font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);
+      margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+    }
+
+    /* ── Info box ── */
+    .info-box {
+      background: var(--primary-light); border: 1px solid #bfdbfe;
+      border-radius: 14px; padding: 24px 28px;
+    }
+    .info-box p { color: #1e3a8a; font-size: 0.95rem; line-height: 2; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center; padding: 36px 20px;
+      background: white; border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 0.85rem;
+    }
+    footer p + p { margin-top: 6px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.8rem; }
+      nav a { padding: 11px 10px; font-size: 0.8rem; }
+      .card { padding: 18px 16px; }
+      .card-header { flex-direction: column; }
+      .card-header .meta { text-align: left; }
+      .contact-bar { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="avatar">👩‍💻</div>
+  <h1>张书华</h1>
+  <p class="subtitle">AI 产品经理 &nbsp;·&nbsp; 人工智能硕士（NTU）</p>
+  <div class="contact-bar">
+    <span>📱 139-9475-4753</span>
+    <a href="mailto:helen3zsh@163.com">✉️ helen3zsh@163.com</a>
+    <span>🌏 雅思 7.5 · 中英双语</span>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <ul>
+    <li><a href="#about">关于我</a></li>
+    <li><a href="#education">教育背景</a></li>
+    <li><a href="#work">工作经历</a></li>
+    <li><a href="#projects">项目经历</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#campus">校园经历</a></li>
+    <li><a href="#other">其他</a></li>
+  </ul>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main>
+<div class="container">
+
+  <!-- 关于我 -->
+  <section id="about">
+    <h2 class="section-title">🙋‍♀️ 关于我</h2>
+    <div class="profile-grid">
+      <div class="profile-item">
+        <div class="icon">🧠</div>
+        <h4>产品思维</h4>
+        <p>从 0 到 1 AI 产品经验</p>
+      </div>
+      <div class="profile-item">
+        <div class="icon">⚙️</div>
+        <h4>技术背景</h4>
+        <p>AI 专业 · 理解模型能力边界</p>
+      </div>
+      <div class="profile-item">
+        <div class="icon">🤝</div>
+        <h4>协调能力</h4>
+        <p>统筹 12 人跨部门项目</p>
+      </div>
+      <div class="profile-item">
+        <div class="icon">🌐</div>
+        <h4>国际化视野</h4>
+        <p>雅思 7.5 · 追踪海外 AI 动态</p>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:16px;">
+      <p>
+        具备从 0 到 1 的 AI 产品经验，能够基于用户洞察发现需求，将模糊需求和复杂技术转化为清晰可落地的产品方案。人工智能专业背景，深入理解模型能力边界及大模型应用技术，能独立从技术角度对方案进行 MVP 验证及成本预估。曾统筹 12 人小组完成跨部门项目，具备技术-业务双向翻译能力，致力于通过 AI 产品创造真实用户价值。
+      </p>
+    </div>
+  </section>
+
+  <!-- 教育背景 -->
+  <section id="education">
+    <h2 class="section-title">🎓 教育背景</h2>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>南洋理工大学（NTU）</h3>
+          <div class="role">人工智能 · 硕士</div>
+        </div>
+        <div class="meta">QS 全球排名 #15<br/>2024.08 — 2025.06 · 新加坡</div>
+      </div>
+      <div class="tags">
+        <span class="tag">深度学习</span>
+        <span class="tag">NLP</span>
+        <span class="tag">计算机视觉</span>
+        <span class="tag">LLM 应用</span>
+        <span class="tag green">新加坡</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>哈尔滨工业大学</h3>
+          <div class="role">软件工程 · 本科</div>
+        </div>
+        <div class="meta">985 / 211 重点高校<br/>2020.09 — 2024.06 · 哈尔滨</div>
+      </div>
+      <div class="tags">
+        <span class="tag">软件工程</span>
+        <span class="tag">算法与数据结构</span>
+        <span class="tag">数据库系统</span>
+        <span class="tag green">哈尔滨</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工作经历 -->
+  <section id="work">
+    <h2 class="section-title">💼 工作经历</h2>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>中国农业银行研发中心</h3>
+          <div class="role">项目组长</div>
+        </div>
+        <div class="meta">北京<br/>2025.08 — 2026.01</div>
+      </div>
+
+      <div style="font-weight:600; color: var(--primary); margin: 12px 0 8px; font-size:0.95rem;">
+        📌 适老化金融服务体验优化
+      </div>
+      <div class="project-bg">
+        随着银行数字化转型程度升高，老年客户面临"数字鸿沟"，线下业务办理高度依赖人工协助，导致办事效率和服务满意度降低，进而影响金融产品推荐达成率。该项目通过"体验优化 + 智能推荐"双轮驱动，提升老年客户金融服务体验与业务转化。
+      </div>
+
+      <ul class="bullet">
+        <li>统筹 4 个网点 <strong>12 人小组</strong>，1 个月累计接待 4000+ 客户，收集 <strong>3642 条</strong>调研数据；发现老年客户占比 56%，90% 需要人工协助，高频业务集中在取现/开卡/挂失（占 95%），平均办理时长比青中年长 <strong>62%</strong></li>
+        <li>设计适老化智能柜面：大字号/高对比度 UI 一键切换、三类高频业务路径简化一步直达、智能语音客服支持方言识别与慢速播报</li>
+        <li>优化"智迎客"系统，设计基于用户画像的主动分流策略，实现高龄客群适老模式自动触发与业务优先导流</li>
+        <li>基于 3642 条调研数据训练轻型逻辑回归网络，识别客户对金融产品风险/收益/灵活性偏好，实现精准推荐</li>
+        <li>基于 Figma 完成手机银行上门服务预约功能高保真原型，支持线上预约-线下服务闭环，组织科技/运营/网点三方评审</li>
+      </ul>
+
+      <div class="result-box">
+        <div class="label">📊 项目成果</div>
+        适老化智能柜面及推荐模型试点一个月内：老年客户平均业务办理时长缩短 <strong>27%</strong> · 金融产品了解意愿从 19% 提升至 <strong>42%</strong> · 产品达成率从 3% 提升至 <strong>7%</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目经历 -->
+  <section id="projects">
+    <h2 class="section-title">🚀 项目经历</h2>
+
+    <!-- 项目 1 -->
+    <div class="card">
+      <div class="card-header">
+        <div><h3>挑礼大师 —— 基于 Multi-Agent 的复杂决策导购智能体</h3></div>
+        <div class="meta">2026.01 — 2026.03</div>
+      </div>
+      <div class="project-bg">
+        送礼场景存在"需求模糊、决策困难、选择焦虑"三大痛点，传统电商搜索式导购难以满足情感化、个性化需求。设计对话式礼物推荐智能体，通过自然语言交互理解用户送礼对象、场合、预算及情感诉求，提供个性化精准推荐。
+      </div>
+      <ul class="bullet">
+        <li>将用户建模为「情感探索型」与「目标明确型」两类画像，设计包含送礼对象、场合、预算、时间、品类、偏好的 <strong>6 维意图槽位</strong>，利用 LLM 语义理解进行 Slot Filling，解决"模糊诉求→具象商品"映射难题</li>
+        <li>设计 Multi-Agent 协作架构（意图识别 / 标签提取 / 商品推荐 / 推荐理由生成），根据任务复杂度差异化配置模型，整体推理成本降低 <strong>60%</strong>，平均响应时间控制在 <strong>2s</strong> 以内</li>
+        <li>引入语义缓存机制；针对情感探索型用户设计"推荐→反馈→再推荐"渐进式收敛策略，通过 3-5 轮交互逐步明确需求，决策效率提升 <strong>40%</strong></li>
+        <li>设计结果校验与异常处理策略，结合用户上下文逐项校验推荐商品，兜底空返回话术，降低大模型幻觉和多轮对话上下文丢失问题</li>
+      </ul>
+      <div class="result-box">
+        <div class="label">📊 项目成果</div>
+        基于 Coze 平台搭建 Workflow 完成 MVP 验证，验证挑礼大师推荐商品匹配率约 <strong>86%</strong>；基于 Claude Code 完成产品 demo 实现
+      </div>
+      <div class="tags" style="margin-top:14px;">
+        <span class="tag">Multi-Agent</span>
+        <span class="tag">LLM</span>
+        <span class="tag">Slot Filling</span>
+        <span class="tag">语义缓存</span>
+        <span class="tag purple">Coze</span>
+        <span class="tag purple">Claude Code</span>
+      </div>
+    </div>
+
+    <!-- 项目 2 -->
+    <div class="card">
+      <div class="card-header">
+        <div><h3>LLM 生成质量评估与幻觉治理研究</h3></div>
+        <div class="meta">2025.03 — 2025.05</div>
+      </div>
+      <div class="project-bg">
+        大模型在摘要、问答等生成任务中容易产生幻觉，影响真实业务场景可信度。设计并实现多维指标评估框架，对主流 LLM 进行生成质量评估与幻觉分析，并通过后训练实验探索最优提升路径。
+      </div>
+      <ul class="bullet">
+        <li>基于 <strong>Rouge-L、BERTScore、Hallucination Score</strong> 等多维指标加权求和，评估主流 LLM 语义一致性与事实可靠性（数据集：DailyMail / HaluEval）</li>
+        <li>基于 Qwen-2.5-7B-Base 设计 <strong>10+ 组</strong>后训练 A/B Test，探索训练数据投入策略、慢思考数据构造、微调参数量（SFT vs LoRA）、RL 流程引入等变量影响</li>
+        <li>对 GPT、Gemini、DeepSeek、Qwen、Kimi、Minimax、GLM 等主流开/闭源模型建立能力边界认知</li>
+        <li>基于 Claude Code 实现"数据加载—模型推理—自动评估—结果统计"完整流程自动化与可视化，支持不同模型配置对比测试</li>
+      </ul>
+      <div class="result-box">
+        <div class="label">📊 项目成果</div>
+        探索出训练数据阶段投入 + <strong>LoRA（r=16, α=32）+ DPO</strong> 为最优路径，在较低训练成本下获得最大指标提升（<strong>+12%</strong>）
+      </div>
+      <div class="tags" style="margin-top:14px;">
+        <span class="tag">LLM 评估</span>
+        <span class="tag">LoRA</span>
+        <span class="tag">DPO</span>
+        <span class="tag">幻觉治理</span>
+        <span class="tag purple">Qwen-2.5</span>
+        <span class="tag gray">BERTScore</span>
+      </div>
+    </div>
+
+    <!-- 项目 3 -->
+    <div class="card">
+      <div class="card-header">
+        <div><h3>基于多模态大模型的化工厂安全隐患识别系统</h3></div>
+        <div class="meta">2025.05 — 2025.06</div>
+      </div>
+      <div class="project-bg">
+        针对化工厂区安全监管依赖人工巡检的问题，探索利用 VLM 结合监控系统自动识别生产环境中的安全隐患，包括管道阀门漏液、消防通道占用、吸烟行为、工人着装规范及仪表值守等场景。
+      </div>
+      <ul class="bullet">
+        <li>将任务拆解为"场景分类 + 隐患识别"两阶段流程，将多隐患判别从多选题转换为多个单一判断问题，提升可控性、可解释性及扩展性</li>
+        <li>引入 <strong>ROI 自适应裁切机制</strong>，提升 VLM 对小目标和多人员场景的识别能力，阀门漏液和吸烟行为判断准确率提升 <strong>30%</strong></li>
+        <li>基于 <strong>CLIP Image Encoder</strong> 构建标准着装 Embedding 数据库，解决季节差异性及拍摄角度噪声导致着装规范判断准确率低的问题</li>
+        <li>基于 Figma 完成产品原型设计；基于 Claude Code 快速开发可视化隐患识别平台</li>
+      </ul>
+      <div class="result-box">
+        <div class="label">📊 项目成果</div>
+        在 1000 张监控图像评估集上，precision 从 0.75 提升至 <strong>0.94</strong>，recall 保持 <strong>0.96</strong>，显著降低误报率
+      </div>
+      <div class="tags" style="margin-top:14px;">
+        <span class="tag">VLM</span>
+        <span class="tag">CLIP</span>
+        <span class="tag">计算机视觉</span>
+        <span class="tag">ROI 裁切</span>
+        <span class="tag orange">安全识别</span>
+        <span class="tag purple">Figma</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section id="skills">
+    <h2 class="section-title">🛠️ 技能</h2>
+    <div class="skills-grid">
+      <div class="card skill-card">
+        <h4>🤖 AI / 模型</h4>
+        <div class="tags">
+          <span class="tag">LLM 应用</span>
+          <span class="tag">Multi-Agent</span>
+          <span class="tag">RAG</span>
+          <span class="tag">LoRA / DPO</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">VLM / CLIP</span>
+          <span class="tag">幻觉治理</span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <h4>📦 产品 / 设计</h4>
+        <div class="tags">
+          <span class="tag">需求分析</span>
+          <span class="tag">用户研究</span>
+          <span class="tag">Figma 高保真原型</span>
+          <span class="tag">PRD 撰写</span>
+          <span class="tag">MVP 验证</span>
+          <span class="tag">数据分析</span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <h4>💻 开发 / 工具</h4>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Coze</span>
+          <span class="tag">Claude Code</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Git</span>
+          <span class="tag">数据可视化</span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <h4>🌐 语言</h4>
+        <div class="tags">
+          <span class="tag green">中文（母语）</span>
+          <span class="tag green">英语（雅思 7.5）</span>
+        </div>
+        <div style="margin-top:14px; font-size:0.85rem; color:var(--text-secondary);">
+          具备无障碍阅读英文论文及追踪海外 AI 产品动态的能力
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 校园经历 -->
+  <section id="campus">
+    <h2 class="section-title">🏫 校园经历</h2>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>哈尔滨工业大学 · 梧桐书院跨文化交流中心</h3>
+          <div class="role">部长</div>
+        </div>
+        <div class="meta">2021.03 — 2022.03</div>
+      </div>
+      <ul class="bullet">
+        <li>统筹书院跨文化交流中心全面工作，主导策划并执行多场大型英文交流活动（英语角、文化沙龙等）</li>
+        <li>累计覆盖参与者超 <strong>1000 人次</strong>，有效提升书院国际化交流氛围</li>
+        <li>负责嘉宾联络、内容设计、现场组织与反馈收集，锻炼了沟通协调与任务执行能力</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 其他说明 -->
+  <section id="other">
+    <h2 class="section-title">💡 其他说明</h2>
+    <div class="info-box">
+      <p>
+        持续了解并追踪 AI 相关技术和产品，包括基础模型、Agent、RL、Manus、MCP、Vibe Coding、OpenClaw、Skills 等。<br/>
+        擅长在技术边界、用户需求与商业目标间进行权衡决策，具备快速学习、跨团队协调与结果导向的执行力，致力于通过 AI 产品创造真实用户价值。
+      </p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2026 张书华 &nbsp;·&nbsp; AI 产品经理</p>
+  <p>📱 139-9475-4753 &nbsp;·&nbsp; ✉️ <a href="mailto:helen3zsh@163.com" style="color:var(--primary);">helen3zsh@163.com</a></p>
+</footer>
+
+<script>
+  // 导航高亮滚动联动
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
